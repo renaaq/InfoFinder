@@ -5,20 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>InfoFinder</title>
     <link rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
     <script type="module" src="./js/main.js"></script>
 </head>
-<body>
-    <h1>InfoFinder 🔍</h1>
-    <h2>Encuentra la publicacion que buscas!</h2>
+<body class="min-h-screen bg-gray-100 flex flex-col items-center p-6">
+  <h1 class="text-3xl font-bold text-blue-600 mb-2">InfoFinder 🔍</h1>
+  <h2 class="text-lg text-gray-700 mb-4">Encuentra la publicación que buscas</h2>
 
-    <p id="estado"></p>
+  <div class="flex gap-2 mb-6">
+    <input
+      type="text"
+      id="inputBusqueda"
+      placeholder="Escribí algo..."
+      class="border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-400"
+    >
+    <button
+      id="buscar"
+      class="bg-blue-500 text-white px-4 py-2 rounded-lg hover:bg-blue-600 transition"
+    >
+      Buscar
+    </button>
+  </div>
 
-    <input type="text" id="inputBusqueda">
-    <button type="submit" id="buscar">Buscar</button>
-    <button type="submit" id="borrarHis">Borrar historial</button>
+  <p id="estado" class="text-sm text-gray-600 mb-4"></p>
 
-    <div id="resultsDiv">
-        <ul id="resultsList"></ul>
-    </div>
+  <ul id="resultsList" class="space-y-2 w-full max-w-xl bg-white rounded-lg shadow p-4"></ul>
 </body>
+
 </html>
